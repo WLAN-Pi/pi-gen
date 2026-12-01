@@ -2,11 +2,12 @@
 
 This scheme applies to the current builder branch, `trixie64`.
 
-Format: `YY.MM[.point][-type.sequence]-CODENAME`
+Format: `YY.MM[.point][-type.sequence][+commit]-CODENAME`
 
 - `YY.MM`: base month.
 - `.point`: optional patch number.
 - `-type.sequence`: optional pre-release type and sequence number.
+- `+commit`: short commit, only on builds that don't release.
 - `-CODENAME`: coffee-themed codename.
 
 ## Build types
