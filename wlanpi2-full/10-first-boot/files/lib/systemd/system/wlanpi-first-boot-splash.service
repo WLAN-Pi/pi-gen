@@ -1,0 +1,15 @@
+[Unit]
+Description=Front panel first boot screen for the WLAN Pi
+DefaultDependencies=no
+After=wlanpi-fpms-splash.service
+Before=wlanpi-fpms.service
+# Either first-boot job still pending, so a power cut brings the screen back.
+ConditionPathExists=|!/etc/.resize_complete
+ConditionPathExists=|!/var/lib/first-boot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/wlanpi-first-boot-splash/first-boot-splash /usr/lib/wlanpi-first-boot-splash/first-boot-splash.rgb565
+
+[Install]
+WantedBy=sysinit.target
