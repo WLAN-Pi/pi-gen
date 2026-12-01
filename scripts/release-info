@@ -51,7 +51,7 @@ version_gt() {
         dpkg --compare-versions "$a" gt "$b" 2>/dev/null
         return $?
     fi
-    # shortcut: no dpkg (non-Debian host); GNU version sort is close enough.
+    # ponytail: no dpkg (non-Debian host); GNU version sort is close enough.
     [ "$(printf '%s\n%s\n' "$b" "$a" | sort -V 2>/dev/null | tail -n 1)" = "$a" ]
 }
 
@@ -126,7 +126,7 @@ status_report() {
         release=$(gh release list --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
     fi
     if [ -n "$release" ] && download_release_info "$release" "$info_dir"; then
-        # shortcut: full is the promotion baseline; add per-image columns if lite-only finals become common.
+        # ponytail: full is the promotion baseline; add per-image columns if lite-only finals become common.
         info=$(find_image_file "$info_dir" full info)
         image="full"
         if [ -z "$info" ]; then
@@ -313,7 +313,7 @@ changes_report() {
 
     awk -F'\t' '$1=="package" && ($6=="added" || $6=="upgraded") {print $3 "\t" $4 "\t" $5 "\t" $6}' |
         LC_ALL=C sort -u > "$rows"
-    # shortcut: downloads are sequential; parallelize if comparisons regularly span dozens of WLAN Pi packages.
+    # ponytail: downloads are sequential; parallelize if comparisons regularly span dozens of WLAN Pi packages.
     while IFS=$'\t' read -r package old new status; do
         filename=$(package_filename "$package" "$new")
         [ -n "$filename" ] || continue

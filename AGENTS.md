@@ -54,9 +54,7 @@ Reuse first, write second:
   config for a value that never changes, no helper with one caller.
 - Delete over add; boring over clever.
 - Mark deliberate simplifications that cut a real corner with a
-  `# shortcut:` comment naming the ceiling and the upgrade path.
-- Be terse. Prefer `grep` and targeted reads over dumping whole files.
-  Run the real gates once, not ad-hoc exploratory commands.
+  `# ponytail:` comment naming the ceiling and the upgrade path.
 - Stop and ask the human before restructuring a stage, adding a new
   workflow, or when the request could mean two changes with different
   results in the image or a release.
