@@ -6,6 +6,7 @@ on_chroot <<CHEOF
 	usermod -aG www-data wlanpi
 	usermod -aG kismet wlanpi
 	usermod -aG video wlanpi
+	usermod -aG dialout,i2c wlanpi
 
 	# Include system binaries in wlanpi's PATH - avoid using sudo
 	echo 'export PATH="\$PATH:/usr/local/sbin:/usr/sbin:/sbin"' >> /home/wlanpi/.profile
