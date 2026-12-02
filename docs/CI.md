@@ -40,7 +40,9 @@ for the scheme.
 - `final`: `VERSION` is `YY.MM`.
 - `point`: `VERSION` is `POINT_BASE.N`, where `N` is one greater than the
   highest existing tag under `POINT_BASE`.
-- `FULL_VERSION` is `VERSION-CODENAME`.
+- `FULL_VERSION` is `VERSION-CODENAME` for a build that releases (default
+  branch or `force_release`), and `VERSION+SHORT_SHA-CODENAME` for any other
+  build.
 
 The git tag is `FULL_VERSION` with no `v` prefix. The release title adds the
 `v` prefix.
