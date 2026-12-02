@@ -2,11 +2,12 @@
 
 This scheme applies to the current builder branch, `trixie64`.
 
-Format: `YY.MM[.point][-type.sequence]-CODENAME`
+Format: `YY.MM[.point][-type.sequence][+commit]-CODENAME`
 
 - `YY.MM`: base month.
 - `.point`: optional patch number.
 - `-type.sequence`: optional pre-release type and sequence number.
+- `+commit`: short commit, only on builds that don't release.
 - `-CODENAME`: coffee-themed codename.
 
 ## Build types
@@ -26,6 +27,12 @@ The sequence number `N` increments from the existing git tags for the same
 base and type. A point release takes its base from the `point_base` input and
 increments from the existing tags under that base. See [CI.md](CI.md) for how
 the pipeline computes this.
+
+Only a release creates a tag. A build releases when it runs on the default
+branch or with `force_release`. Every other build takes the same next sequence
+number, so it adds `+` and its short commit to the full version, for example
+`26.12-dev.2+7d40a09-theanine`. The full version names the image file and the
+build artifacts. `VERSION` in `/etc/wlanpi-release` never includes the commit.
 
 ## Precedence
 
@@ -67,6 +74,8 @@ file. Release candidates write the base version `YY.MM`, stripping the
 
 - `26.10-rc.1-Cortado` writes `Version 26.10`.
 - `26.10-Cortado` writes `Version 26.10-Cortado`.
+- `26.12-dev.2+7d40a09-theanine`, a branch build, writes
+  `Version 26.12-dev.2+7d40a09-theanine`.
 
 ## Related
 
