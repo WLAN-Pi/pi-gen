@@ -58,6 +58,10 @@ Reuse first, write second:
 - Stop and ask the human before restructuring a stage, adding a new
   workflow, or when the request could mean two changes with different
   results in the image or a release.
+- Document architectural decisions that are consequential or difficult
+  to infer from the code. Explain why they were made, what constraints
+  they impose and when relevant, their trade-offs. Remove obsolete
+  decisions.
 
 ## Verify before committing
 
