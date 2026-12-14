@@ -1,5 +1,7 @@
 # Guidance for coding agents
 
+Follow the org-wide agent guidance in [WLAN-Pi/developers](https://github.com/WLAN-Pi/developers/blob/main/agents/AGENTS.md).
+
 Read this first. [CI](docs/CI.md) covers the build pipeline,
 [versioning](docs/VERSIONING.md) covers version numbers, and
 [releasing](docs/RELEASING.md) covers how releases are cut and promoted.
